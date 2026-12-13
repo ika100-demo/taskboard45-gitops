@@ -37,9 +37,9 @@ As a person using taskboard45, I want to create a task with a title and an optio
 ## Non-goals
 
 - Editing, completing or deleting tasks; a page for a single task.
-- Users, login and per-user task lists.
+- Users, login, authentication and per-user task lists: anyone who can reach the web UI may see and create tasks (decided 2026-12-13).
 - Paging, filtering, searching or sorting the list.
-- Moving tasks that exist in the in-memory store at rollout into the database.
+- Moving tasks that exist in the in-memory store at rollout into the database: they are lost at rollout (decided 2026-12-13).
 - Backups and restore of the task database.
 
 ## Assumptions
@@ -52,6 +52,8 @@ As a person using taskboard45, I want to create a task with a title and an optio
 - **A6** Database unavailability is answered with `503` and `{"detail": "Task storage unavailable"}` (other option: `500` with the framework's default error; affects AC-001.2).
 - **A7** UI texts are in English with the wording in AC-001.5, AC-001.7 and AC-001.8 (other option: other wording or German; affects AC-001.5, AC-001.7, AC-001.8).
 - **A8** The list shows all tasks oldest first, as the API returns them; a new task is added at the end (other option: newest first; affects AC-001.4, AC-001.6).
+- **A9** Anyone who can reach the web UI may see and create tasks; there is no login (user's answer, 2026-12-13; affects AC-001.4, AC-001.6).
+- **A10** Tasks held in the Task API's memory at rollout are lost, with no migration (user's answer, 2026-12-13; affects AC-001.1).
 
 ## Notes for the architect
 
@@ -61,8 +63,8 @@ As a person using taskboard45, I want to create a task with a title and an optio
 
 ## Open questions
 
-- May anyone who can reach the web UI see and create tasks, without login, as with the API today? (suggested: yes, no login in this spec; dev is the only environment where the web UI is exposed; affects AC-001.4, AC-001.6)
-- Tasks currently held in the Task API's memory are lost when the database version is rolled out; is that acceptable? (suggested: yes, no migration, they are lost on every restart today anyway; affects AC-001.1, Non-goals)
+- ~~May anyone who can reach the web UI see and create tasks, without login, as with the API today? (suggested: yes, no login in this spec; dev is the only environment where the web UI is exposed; affects AC-001.4, AC-001.6)~~ Answered 2026-12-13: yes, no login; see A9 and Non-goals.
+- ~~Tasks currently held in the Task API's memory are lost when the database version is rolled out; is that acceptable? (suggested: yes, no migration, they are lost on every restart today anyway; affects AC-001.1, Non-goals)~~ Answered 2026-12-13: yes, no migration; see A10 and Non-goals.
 
 <!-- Priority levels (spec 196) for the product-manager's PRIORITY line: P0 an outage, data loss, a security problem, or something that blocks all other work; P1 a normal bug or feature; the fallback when nothing signals urgency; P2 cosmetic, a convenience, or something with an easy workaround. A reason is "P<n>: <phrase>", one of: P0: outage, data loss, security problem, blocks all other work; P1: normal bug or feature; P2: cosmetic, convenience, easy workaround. -->
 
@@ -70,3 +72,4 @@ As a person using taskboard45, I want to create a task with a title and an optio
 
 - 2026-12-13 created
 - 2026-12-13 priority P1 proposed: P1: normal bug or feature
+- 2026-12-13 open questions answered: no login (A9), in-memory tasks not migrated (A10)
